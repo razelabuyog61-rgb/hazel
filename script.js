@@ -13,9 +13,9 @@ import {
   browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-// =====================================
-// FIREBASE CONFIGURATION - RAZEL / ZEL
-// =====================================
+// ========================================
+// FIREBASE CONFIGURATION
+// ========================================
 
 const firebaseConfig = {
   apiKey: "AIzaSyBFU48nuADlfV19qIezpRoGfo-_Co9ZjLA",
@@ -26,9 +26,9 @@ const firebaseConfig = {
   appId: "1:637682655203:web:4b35f74cd641bfe76acad6"
 };
 
-// =====================================
+// ========================================
 // INITIALIZE FIREBASE
-// =====================================
+// ========================================
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -41,16 +41,16 @@ googleProvider.setCustomParameters({
 
 auth.languageCode = "en";
 
-// =====================================
+// ========================================
 // REDIRECT DESTINATION
-// =====================================
+// ========================================
 
 const REDIRECT_URL =
-  "https://sites.google.com/view/razel-jane-p-abuyog/home";
+  "https://sites.google.com/view/razel-jane-abuyog/home";
 
-// =====================================
+// ========================================
 // HTML ELEMENTS
-// =====================================
+// ========================================
 
 const authForm = document.getElementById("auth-form");
 
@@ -75,24 +75,24 @@ const message = document.getElementById("message");
 let isSignup = true;
 let isBusy = false;
 
-// =====================================
+// ========================================
 // AUTHENTICATION PERSISTENCE
-// =====================================
+// ========================================
 
 await setPersistence(auth, browserLocalPersistence);
 
-// =====================================
-// MESSAGE
-// =====================================
+// ========================================
+// DISPLAY MESSAGES
+// ========================================
 
 function showMessage(text, success = false) {
   message.textContent = text;
   message.style.color = success ? "#64856b" : "#b98291";
 }
 
-// =====================================
-// LOADING ANIMATION
-// =====================================
+// ========================================
+// LOADING STATE
+// ========================================
 
 function setLoading(loading, text = "") {
   isBusy = loading;
@@ -102,33 +102,31 @@ function setLoading(loading, text = "") {
   switchBtn.disabled = loading;
   forgotBtn.style.pointerEvents = loading ? "none" : "auto";
 
-  if (loading) {
-    submitBtn.textContent = text;
-  } else {
-    submitBtn.textContent = isSignup
+  submitBtn.textContent = loading
+    ? text
+    : isSignup
       ? "CREATE ACCOUNT"
       : "LOG IN";
-  }
 }
 
-// =====================================
-// SUCCESSFUL LOGIN / SIGNUP REDIRECT
-// =====================================
+// ========================================
+// SUCCESSFUL AUTHENTICATION REDIRECT
+// ========================================
 
 function redirectUser() {
-  showMessage("Welcome to ZEL! Redirecting...", true);
+  showMessage("WELCOME TO ZEL! REDIRECTING...", true);
 
   submitBtn.disabled = true;
   googleBtn.disabled = true;
 
   setTimeout(() => {
-    window.location.replace(REDIRECT_URL);
+    window.location.href = REDIRECT_URL;
   }, 1200);
 }
 
-// =====================================
-// SWITCH LOGIN AND SIGNUP
-// =====================================
+// ========================================
+// SWITCH SIGN UP / LOGIN
+// ========================================
 
 switchBtn.addEventListener("click", () => {
 
@@ -174,11 +172,12 @@ switchBtn.addEventListener("click", () => {
 
   showMessage("");
   authForm.reset();
+
 });
 
-// =====================================
-// EMAIL / PASSWORD AUTHENTICATION
-// =====================================
+// ========================================
+// EMAIL / PASSWORD SIGN UP AND LOGIN
+// ========================================
 
 authForm.addEventListener("submit", async (event) => {
 
@@ -206,7 +205,7 @@ authForm.addEventListener("submit", async (event) => {
 
     if (isSignup) {
 
-      // CREATE ACCOUNT
+      // CREATE NEW ACCOUNT
       const userCredential =
         await createUserWithEmailAndPassword(
           auth,
@@ -214,33 +213,36 @@ authForm.addEventListener("submit", async (event) => {
           password
         );
 
-      // SAVE USER NAME
+      // SAVE USER DISPLAY NAME
       await updateProfile(userCredential.user, {
         displayName: name
       });
 
+      // REDIRECT
       redirectUser();
 
     } else {
 
-      // LOGIN ACCOUNT
+      // LOGIN EXISTING ACCOUNT
       await signInWithEmailAndPassword(
         auth,
         email,
         password
       );
 
+      // REDIRECT
       redirectUser();
 
     }
 
   } catch (error) {
 
-    console.error("Firebase Authentication:", error);
+    console.error("Firebase Authentication Error:", error);
 
     const errors = {
+
       "auth/email-already-in-use":
-        "Email already registered. Please log in.",
+        "This email is already registered. Please log in.",
 
       "auth/invalid-email":
         "Please enter a valid email address.",
@@ -252,7 +254,7 @@ authForm.addEventListener("submit", async (event) => {
         "Incorrect email or password.",
 
       "auth/user-not-found":
-        "Account not found. Please sign up.",
+        "Account not found. Please sign up first.",
 
       "auth/wrong-password":
         "Incorrect password. Please try again.",
@@ -264,7 +266,8 @@ authForm.addEventListener("submit", async (event) => {
         "Network error. Check your internet connection.",
 
       "auth/operation-not-allowed":
-        "This sign-in method is not enabled in Firebase."
+        "This authentication method is not enabled."
+
     };
 
     showMessage(
@@ -280,15 +283,16 @@ authForm.addEventListener("submit", async (event) => {
 
 });
 
-// =====================================
-// GOOGLE SIGN-IN
-// =====================================
+// ========================================
+// GOOGLE SIGN IN
+// ========================================
 
 googleBtn.addEventListener("click", async () => {
 
   if (isBusy) return;
 
   setLoading(true, "CONNECTING TO GOOGLE...");
+
   showMessage("");
 
   try {
@@ -299,14 +303,18 @@ googleBtn.addEventListener("click", async () => {
     );
 
     if (result.user) {
+
+      // GOOGLE LOGIN OR FIRST-TIME SIGN UP
       redirectUser();
+
     }
 
   } catch (error) {
 
-    console.error("Google Sign-In:", error);
+    console.error("Google Sign-In Error:", error);
 
     const errors = {
+
       "auth/popup-closed-by-user":
         "Google sign-in was cancelled.",
 
@@ -317,13 +325,14 @@ googleBtn.addEventListener("click", async () => {
         "Your website domain is not authorized in Firebase.",
 
       "auth/account-exists-with-different-credential":
-        "An account already exists using another sign-in method.",
+        "An account already exists with another sign-in method.",
 
       "auth/operation-not-allowed":
-        "Google sign-in is not enabled in Firebase.",
+        "Google Sign-In is not enabled in Firebase.",
 
       "auth/network-request-failed":
         "Network error. Please try again."
+
     };
 
     showMessage(
@@ -339,9 +348,9 @@ googleBtn.addEventListener("click", async () => {
 
 });
 
-// =====================================
+// ========================================
 // FORGOT PASSWORD
-// =====================================
+// ========================================
 
 forgotBtn.addEventListener("click", async (event) => {
 
@@ -352,9 +361,13 @@ forgotBtn.addEventListener("click", async (event) => {
   const email = emailInput.value.trim();
 
   if (!email) {
+
     showMessage("Enter your email address first.");
+
     emailInput.focus();
+
     return;
+
   }
 
   try {
@@ -368,7 +381,7 @@ forgotBtn.addEventListener("click", async (event) => {
 
   } catch (error) {
 
-    console.error("Password reset:", error);
+    console.error("Password Reset Error:", error);
 
     showMessage(
       "Unable to send reset email. Please try again."
@@ -378,11 +391,12 @@ forgotBtn.addEventListener("click", async (event) => {
 
 });
 
-// =====================================
-// INITIAL STATE
-// =====================================
+// ========================================
+// INITIAL PAGE STATE
+// ========================================
 
 nameGroup.style.display = "block";
+
 forgotBtn.style.display = "none";
 
-console.log("ZEL Firebase Authentication Ready!");
+console.log("ZEL AUTHENTICATION READY!");
