@@ -1,477 +1,386 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8f3ef">
-
-<title>ZEL | Ballet Flats</title>
+<title>ZEL | Your Account</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
- --cream:#f8f3ef;
- --white:#fffdfb;
- --pink:#e8cbd1;
- --rose:#b98291;
- --dark:#352a2c;
- --muted:#8b7c7c;
- --line:#eadfda;
+  --cream:#f8f3ef;
+  --white:#fffdfb;
+  --pink:#ead9dd;
+  --rose:#b98291;
+  --dark:#352a2c;
+  --muted:#887b7b;
+  --border:#e8d9d7;
 }
 
 * {
- margin:0;
- padding:0;
- box-sizing:border-box;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
-
-html { scroll-behavior:smooth; }
 
 body {
- background:var(--cream);
- color:var(--dark);
- font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  display:flex;
+  flex-direction:column;
 }
 
-a { text-decoration:none;color:inherit; }
-button { font:inherit; }
-
 /* NAVIGATION */
-
 nav {
- height:80px;
- padding:0 8%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- position:sticky;
- top:0;
- z-index:100;
- background:rgba(248,243,239,.95);
- backdrop-filter:blur(15px);
- border-bottom:1px solid var(--line);
+  height:85px;
+  padding:0 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  animation:fadeDown .8s ease both;
 }
 
 .logo {
- font-family:'Cormorant Garamond',serif;
- font-size:35px;
- letter-spacing:5px;
- font-weight:600;
+  font:700 38px 'Cormorant Garamond',serif;
+  letter-spacing:7px;
+  text-decoration:none;
+  color:var(--dark);
 }
 
-.nav-links {
- display:flex;
- align-items:center;
- gap:32px;
- font-size:10px;
- letter-spacing:2px;
- text-transform:uppercase;
+.back-link {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.3s;
 }
 
-.nav-links a:hover { color:var(--rose); }
-
-.account-btn {
- background:var(--dark);
- color:white;
- padding:13px 22px;
+.back-link:hover {
+  color:var(--rose);
 }
 
-.menu-btn {
- display:none;
- border:0;
- background:none;
- font-size:25px;
- cursor:pointer;
+/* MAIN */
+main {
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:55px 20px;
 }
 
-/* HERO */
-
-.hero {
- min-height:680px;
- padding:70px 8%;
- display:grid;
- grid-template-columns:1fr 1.05fr;
- align-items:center;
- gap:55px;
+.account-layout {
+  width:100%;
+  max-width:1000px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--white);
+  box-shadow:0 20px 70px rgba(70,45,48,.07);
+  overflow:hidden;
+  animation:fadeUp 1s ease both;
 }
 
-.eyebrow {
- color:var(--rose);
- font-size:10px;
- letter-spacing:4px;
- text-transform:uppercase;
+/* LEFT PANEL */
+.visual-panel {
+  background:var(--pink);
+  padding:65px 45px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
 }
 
-.hero h1 {
- font-family:'Cormorant Garamond',serif;
- font-size:clamp(65px,7vw,100px);
- line-height:.9;
- font-weight:500;
- margin:25px 0;
+.visual-panel:before,
+.visual-panel:after {
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  border:1px solid rgba(185,130,145,.3);
+  border-radius:50%;
 }
 
-.hero h1 em { color:var(--rose); }
-
-.hero p {
- max-width:390px;
- font-size:13px;
- line-height:2;
- color:var(--muted);
- margin-bottom:30px;
+.visual-panel:before {
+  top:-110px;
+  left:-110px;
 }
 
-.button {
- display:inline-block;
- padding:16px 25px;
- background:var(--dark);
- color:white;
- font-size:10px;
- letter-spacing:2px;
- text-transform:uppercase;
- border:1px solid var(--dark);
- transition:.3s;
+.visual-panel:after {
+  bottom:-120px;
+  right:-100px;
 }
 
-.button:hover {
- background:var(--rose);
- border-color:var(--rose);
- transform:translateY(-4px);
+.visual-content {
+  position:relative;
+  z-index:1;
 }
 
-.hero-image {
- height:520px;
- overflow:hidden;
- position:relative;
- animation:fade 1s ease;
+.visual-label {
+  font-size:9px;
+  letter-spacing:4px;
+  color:#956b78;
 }
 
-.hero-image img {
- width:100%;
- height:100%;
- object-fit:cover;
+.visual-title {
+  font:500 clamp(45px,6vw,76px)/.95 'Cormorant Garamond',serif;
+  margin:30px 0;
 }
 
-.hero-note {
- position:absolute;
- bottom:20px;
- left:20px;
- padding:18px 24px;
- background:#fffdfbee;
+.visual-title em {
+  color:var(--rose);
 }
 
-.hero-note small {
- color:var(--rose);
- letter-spacing:2px;
- font-size:9px;
+.visual-description {
+  color:#796b6e;
+  font-size:12px;
+  line-height:2;
+  max-width:290px;
+  margin:auto;
 }
 
-.hero-note h3 {
- font-family:'Cormorant Garamond',serif;
- font-size:25px;
+.visual-bottom {
+  margin-top:65px;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#956b78;
 }
 
-/* COLLECTION */
-
-.collection {
- background:var(--white);
- padding:100px 8%;
+/* FORM PANEL */
+.form-panel {
+  padding:55px 55px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
 }
 
-.section-heading {
- text-align:center;
- margin-bottom:55px;
+.form-heading {
+  margin-bottom:30px;
 }
 
-.section-heading h2 {
- font-family:'Cormorant Garamond',serif;
- font-size:55px;
- font-weight:500;
- margin:12px 0;
+.form-heading .eyebrow {
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--rose);
 }
 
-.section-heading p {
- color:var(--muted);
- font-size:12px;
+.form-heading h1 {
+  font:500 49px 'Cormorant Garamond',serif;
+  margin:12px 0 5px;
 }
 
-.product-grid {
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:22px;
+.form-heading p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
 }
 
-.product-card {
- background:var(--cream);
- padding-bottom:22px;
- transition:.4s;
+/* INPUTS */
+.input-group {
+  margin-bottom:17px;
 }
 
-.product-card:hover {
- transform:translateY(-8px);
- box-shadow:0 15px 35px #352a2c12;
+.input-group label {
+  display:block;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-bottom:9px;
+  text-transform:uppercase;
 }
 
-.product-image {
- height:280px;
- overflow:hidden;
- background:#eadbd9;
+.input-group input {
+  width:100%;
+  padding:15px;
+  border:1px solid var(--border);
+  outline:none;
+  background:#fff;
+  color:var(--dark);
+  font:12px 'DM Sans',sans-serif;
+  transition:.3s;
 }
 
-.product-image img {
- width:100%;
- height:100%;
- object-fit:cover;
- transition:.6s;
+.input-group input:focus {
+  border-color:var(--rose);
+  box-shadow:0 0 0 3px rgba(185,130,145,.10);
 }
 
-.product-card:hover img {
- transform:scale(1.06);
+.input-group input::placeholder {
+  color:#b8aaaa;
 }
 
-.product-info {
- padding:20px 17px 0;
+/* BUTTONS */
+.submit-btn {
+  width:100%;
+  border:0;
+  background:var(--dark);
+  color:white;
+  padding:17px;
+  margin-top:5px;
+  font-size:10px;
+  letter-spacing:3px;
+  cursor:pointer;
+  transition:.35s;
 }
 
-.product-category {
- color:var(--rose);
- font-size:9px;
- letter-spacing:2px;
+.submit-btn:hover {
+  background:var(--rose);
+  transform:translateY(-3px);
 }
 
-.product-info h3 {
- font-family:'Cormorant Garamond',serif;
- font-size:25px;
- font-weight:500;
- margin:8px 0;
+.submit-btn:disabled {
+  opacity:.6;
+  cursor:wait;
+  transform:none;
 }
 
-.product-description {
- color:var(--muted);
- font-size:11px;
- line-height:1.8;
- min-height:40px;
+.divider {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin:23px 0;
+  color:#a99b9b;
+  font-size:9px;
+  letter-spacing:2px;
 }
 
-.product-price {
- font-size:13px;
- font-weight:600;
- margin:13px 0;
+.divider:before,
+.divider:after {
+  content:"";
+  height:1px;
+  background:var(--border);
+  flex:1;
 }
 
-.product-color {
- color:var(--muted);
- font-size:10px;
- margin-bottom:15px;
+.google-btn {
+  width:100%;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  border:1px solid var(--border);
+  background:white;
+  color:var(--dark);
+  font:500 11px 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:.3s;
 }
 
-.size-label {
- font-size:9px;
- letter-spacing:1px;
- margin-bottom:9px;
+.google-btn:hover {
+  border-color:var(--rose);
+  background:#fcf8f7;
 }
 
-.sizes {
- display:flex;
- gap:5px;
- margin-bottom:16px;
+.google-btn svg {
+  width:17px;
+  height:17px;
 }
 
-.size {
- width:30px;
- height:30px;
- border:1px solid var(--line);
- background:transparent;
- cursor:pointer;
- font-size:10px;
+.switch-text {
+  margin-top:25px;
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
 }
 
-.size.active {
- background:var(--dark);
- color:white;
+.switch-text button {
+  border:0;
+  background:none;
+  color:var(--rose);
+  font-weight:600;
+  cursor:pointer;
+  margin-left:4px;
+  font:600 11px 'DM Sans',sans-serif;
 }
 
-.add-btn {
- width:100%;
- padding:13px;
- border:1px solid var(--dark);
- background:transparent;
- cursor:pointer;
- font-size:9px;
- letter-spacing:2px;
- transition:.3s;
+.forgot {
+  display:block;
+  text-align:right;
+  color:var(--rose);
+  font-size:10px;
+  text-decoration:none;
+  margin-top:-5px;
+  margin-bottom:18px;
 }
 
-.add-btn:hover {
- background:var(--dark);
- color:white;
+#message {
+  font-size:11px;
+  line-height:1.7;
+  margin:12px 0;
+  text-align:center;
+  min-height:18px;
+  color:var(--rose);
 }
-
-/* STORY */
-
-.story {
- padding:100px 8%;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:65px;
- align-items:center;
-}
-
-.story-image {
- height:430px;
- overflow:hidden;
-}
-
-.story-image img {
- width:100%;
- height:100%;
- object-fit:cover;
-}
-
-.story-content h2 {
- font-family:'Cormorant Garamond',serif;
- font-size:60px;
- line-height:1;
- font-weight:500;
- margin:20px 0;
-}
-
-.story-content p {
- color:var(--muted);
- font-size:12px;
- line-height:2.1;
- margin-bottom:18px;
-}
-
-.story-points {
- display:grid;
- gap:15px;
- margin:25px 0;
-}
-
-.story-point {
- border-bottom:1px solid var(--line);
- padding-bottom:13px;
- font-size:11px;
-}
-
-/* SIGN UP */
-
-.join {
- padding:100px 20px;
- text-align:center;
- background:#ead9dd;
-}
-
-.join h2 {
- font-family:'Cormorant Garamond',serif;
- font-size:65px;
- font-weight:500;
- margin:15px 0;
-}
-
-.join p {
- color:#796b6e;
- font-size:12px;
- margin-bottom:30px;
-}
-
-/* FOOTER */
 
 footer {
- padding:35px 8%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
- color:var(--muted);
- font-size:10px;
- letter-spacing:1px;
+  text-align:center;
+  padding:25px;
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
 }
 
 /* ANIMATIONS */
-
-.reveal {
- opacity:0;
- transform:translateY(30px);
- transition:.8s ease;
+@keyframes fadeUp {
+  from {opacity:0;transform:translateY(35px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
-.reveal.show {
- opacity:1;
- transform:translateY(0);
+@keyframes fadeDown {
+  from {opacity:0;transform:translateY(-20px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
-@keyframes fade {
- from {opacity:0}
- to {opacity:1}
+@keyframes formSwitch {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
-@keyframes rise {
- from {
-  opacity:0;
-  transform:translateY(30px);
- }
- to {
-  opacity:1;
-  transform:translateY(0);
- }
+.animate-form {
+  animation:formSwitch .45s ease both;
 }
 
-.hero-content {
- animation:rise 1s ease both;
+@media(max-width:760px) {
+  nav {padding:0 6%;height:70px}
+  .account-layout {
+    max-width:470px;
+    grid-template-columns:1fr;
+  }
+  .visual-panel {
+    padding:35px 25px;
+  }
+  .visual-title {
+    font-size:54px;
+    margin:18px 0;
+  }
+  .visual-bottom {
+    margin-top:25px;
+  }
+  .form-panel {
+    padding:40px 30px;
+  }
 }
 
-/* RESPONSIVE */
-
-@media(max-width:1050px) {
- .product-grid {
-  grid-template-columns:repeat(2,1fr);
- }
+@media(max-width:400px) {
+  .form-panel {padding:35px 22px}
+  .form-heading h1 {font-size:42px}
 }
 
-@media(max-width:750px) {
- nav {padding:0 6%}
-
- .menu-btn {display:block}
-
- .nav-links {
-  display:none;
-  position:absolute;
-  top:80px;
-  left:0;
-  width:100%;
-  background:var(--cream);
-  flex-direction:column;
-  padding:28px;
- }
-
- .nav-links.active {display:flex}
-
- .hero {
-  grid-template-columns:1fr;
-  padding:60px 7%;
- }
-
- .hero-image {height:420px}
-
- .story {
-  grid-template-columns:1fr;
-  gap:35px;
- }
-}
-
-@media(max-width:480px) {
- .product-grid {grid-template-columns:1fr}
- .product-image {height:340px}
- .hero h1 {font-size:68px}
- .join h2 {font-size:48px}
- footer {
-  flex-direction:column;
-  text-align:center;
- }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -479,289 +388,101 @@ footer {
 <body>
 
 <nav>
- <a href="#home" class="logo">ZEL</a>
-
- <button class="menu-btn" id="menuBtn">☰</button>
-
- <div class="nav-links" id="navLinks">
-  <a href="#home">Home</a>
-  <a href="#collection">Collection</a>
-  <a href="#story">Our Story</a>
-  <a href="#contact">Contact</a>
-  <a href="YOUR_SIGNUP_PAGE_URL" class="account-btn">My Account</a>
- </div>
+  <a class="logo" href="https://sites.google.com/view/razel-jane-p-abuyog/home">ZEL.</a>
+  <a class="back-link" href="https://sites.google.com/view/razel-jane-p-abuyog/home">← Back to Home</a>
 </nav>
 
-<!-- HERO -->
+<main>
+  <div class="account-layout">
 
-<section class="hero" id="home">
+    <section class="visual-panel">
+      <div class="visual-content">
+        <div class="visual-label">WELCOME TO ZEL</div>
+        <div class="visual-title">
+          Grace in<br>
+          Every <em>Step.</em>
+        </div>
+        <p class="visual-description">
+          Discover timeless elegance and effortless beauty.
+          Your journey with ZEL begins here.
+        </p>
+        <div class="visual-bottom">THE ART OF EVERYDAY ELEGANCE</div>
+      </div>
+    </section>
 
- <div class="hero-content">
-  <div class="eyebrow">The Art of Everyday Elegance</div>
+    <section class="form-panel">
+      <div id="form-content">
 
-  <h1>
-   Graceful<br>
-   Steps for<br>
-   <em>Every Day.</em>
-  </h1>
+        <div class="form-heading">
+          <div class="eyebrow">YOUR ZEL EXPERIENCE</div>
+          <h1 id="form-title">Create Account.</h1>
+          <p id="form-subtitle">
+            Join ZEL and discover a world of timeless elegance.
+          </p>
+        </div>
 
-  <p>
-   Discover the beauty of ballet flats.
-   Timeless silhouettes, delicate details,
-   and effortless everyday elegance.
-  </p>
+        <form id="auth-form">
 
-  <a href="#collection" class="button">
-   Discover Collection
-  </a>
- </div>
+          <div class="input-group" id="name-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name"
+              placeholder="Enter your full name"
+              autocomplete="name">
+          </div>
 
- <div class="hero-image">
-  <img src="images/zel-hero.jpg" alt="ZEL ballet flats">
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+              placeholder="Enter your email"
+              autocomplete="email" required>
+          </div>
 
-  <div class="hero-note">
-   <small>THE ZEL COLLECTION</small>
-   <h3>Elegance, Every Step.</h3>
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password"
+              placeholder="At least 6 characters"
+              autocomplete="new-password" required minlength="6">
+          </div>
+
+          <a href="#" class="forgot" id="forgot-password">
+            Forgot Password?
+          </a>
+
+          <button class="submit-btn" id="submit-btn" type="submit">
+            CREATE ACCOUNT
+          </button>
+
+        </form>
+
+        <div id="message" role="status" aria-live="polite"></div>
+
+        <div class="divider">OR CONTINUE WITH</div>
+
+        <button class="google-btn" id="google-btn" type="button">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.24 5.48-4.7 7.18l7.2 5.59c4.2-3.87 6.64-9.58 6.64-17.24z"/>
+            <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.57 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.79l-7.2-5.59c-2 1.35-4.57 2.15-8.71 2.15-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="switch-text">
+          <span id="switch-label">Already have an account?</span>
+          <button type="button" id="switch-mode">Log In</button>
+        </div>
+
+      </div>
+    </section>
+
   </div>
- </div>
-
-</section>
-
-<!-- COLLECTION -->
-
-<section class="collection" id="collection">
-
- <div class="section-heading reveal">
-  <div class="eyebrow">Curated for You</div>
-  <h2>Our Ballet Collection</h2>
-  <p>Find your perfect pair.</p>
- </div>
-
- <div class="product-grid">
-
-  <article class="product-card reveal">
-   <div class="product-image">
-    <img src="images/flat-1.jpg" alt="Ivory Mary Jane ballet flats">
-   </div>
-   <div class="product-info">
-    <div class="product-category">01 / CLASSIC</div>
-    <h3>Élan Mary Jane</h3>
-    <p class="product-description">A graceful ivory pair with a delicate strap.</p>
-    <div class="product-price">₱2,490</div>
-    <div class="product-color">Color: Ivory</div>
-    <div class="size-label">SELECT EU SIZE</div>
-    <div class="sizes">
-     <button class="size">35</button>
-     <button class="size">36</button>
-     <button class="size">37</button>
-     <button class="size">38</button>
-     <button class="size">39</button>
-     <button class="size">40</button>
-    </div>
-    <button class="add-btn">SELECT SIZE</button>
-   </div>
-  </article>
-
-  <article class="product-card reveal">
-   <div class="product-image">
-    <img src="images/flat-2.jpg" alt="Nude ballet flats">
-   </div>
-   <div class="product-info">
-    <div class="product-category">02 / MINIMAL</div>
-    <h3>Celeste Nude</h3>
-    <p class="product-description">A refined neutral flat with a timeless finish.</p>
-    <div class="product-price">₱2,790</div>
-    <div class="product-color">Color: Nude</div>
-    <div class="size-label">SELECT EU SIZE</div>
-    <div class="sizes">
-     <button class="size">35</button>
-     <button class="size">36</button>
-     <button class="size">37</button>
-     <button class="size">38</button>
-     <button class="size">39</button>
-     <button class="size">40</button>
-    </div>
-    <button class="add-btn">SELECT SIZE</button>
-   </div>
-  </article>
-
-  <article class="product-card reveal">
-   <div class="product-image">
-    <img src="images/flat-3.jpg" alt="Blush pink ballet flats">
-   </div>
-   <div class="product-info">
-    <div class="product-category">03 / FEMININE</div>
-    <h3>Roselle Bow</h3>
-    <p class="product-description">Soft blush flats with a charming bow detail.</p>
-    <div class="product-price">₱2,990</div>
-    <div class="product-color">Color: Blush</div>
-    <div class="size-label">SELECT EU SIZE</div>
-    <div class="sizes">
-     <button class="size">35</button>
-     <button class="size">36</button>
-     <button class="size">37</button>
-     <button class="size">38</button>
-     <button class="size">39</button>
-     <button class="size">40</button>
-    </div>
-    <button class="add-btn">SELECT SIZE</button>
-   </div>
-  </article>
-
-  <article class="product-card reveal">
-   <div class="product-image">
-    <img src="images/flat-4.jpg" alt="Pink ballet flats">
-   </div>
-   <div class="product-info">
-    <div class="product-category">04 / SOFT ELEGANCE</div>
-    <h3>Petale Ballet</h3>
-    <p class="product-description">A delicate silhouette for effortless styling.</p>
-    <div class="product-price">₱3,190</div>
-    <div class="product-color">Color: Rose Beige</div>
-    <div class="size-label">SELECT EU SIZE</div>
-    <div class="sizes">
-     <button class="size">35</button>
-     <button class="size">36</button>
-     <button class="size">37</button>
-     <button class="size">38</button>
-     <button class="size">39</button>
-     <button class="size">40</button>
-    </div>
-    <button class="add-btn">SELECT SIZE</button>
-   </div>
-  </article>
-
- </div>
-</section>
-
-<!-- STORY -->
-
-<section class="story" id="story">
-
- <div class="story-image reveal">
-  <img src="images/zel-story.jpg" alt="ZEL ballet flats">
- </div>
-
- <div class="story-content reveal">
-
-  <div class="eyebrow">The ZEL Philosophy</div>
-
-  <h2>Made for Grace.<br>Styled for You.</h2>
-
-  <p>
-   ZEL celebrates the beauty of ballet flats:
-   simple, versatile, and effortlessly feminine.
-  </p>
-
-  <p>
-   From everyday essentials to delicate statement
-   details, discover pairs that bring a thoughtful
-   finish to your look.
-  </p>
-
-  <div class="story-points">
-   <div class="story-point">✦ Timeless ballet-inspired designs</div>
-   <div class="story-point">✦ Delicate and thoughtful details</div>
-   <div class="story-point">✦ Everyday elegance</div>
-  </div>
-
-  <a href="#collection" class="button">
-   Explore Collection
-  </a>
-
- </div>
-</section>
-
-<!-- SIGN UP -->
-
-<section class="join" id="contact">
-
- <div class="eyebrow">Welcome to ZEL</div>
-
- <h2>A Little More Grace<br>in Every Step.</h2>
-
- <p>Find the pair that feels like you.</p>
-
- <a href="YOUR_SIGNUP_PAGE_URL" class="button">
-  Create Your Account
- </a>
-
-</section>
+</main>
 
 <footer>
- <a href="#home" class="logo">ZEL</a>
- <p>© 2026 ZEL BALLET FLATS</p>
- <p>EVERY STEP, WITH GRACE.</p>
+  © 2026 ZEL BALLET FLATS · GRACE IN EVERY STEP.
 </footer>
 
-<script>
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
-
-menuBtn.addEventListener('click', () => {
- navLinks.classList.toggle('active');
- menuBtn.textContent =
- navLinks.classList.contains('active') ? '×' : '☰';
-});
-
-document.querySelectorAll('.nav-links a').forEach(link => {
- link.addEventListener('click', () => {
-  navLinks.classList.remove('active');
-  menuBtn.textContent = '☰';
- });
-});
-
-// SIZE SELECTION
-
-document.querySelectorAll('.product-card').forEach(card => {
-
- const sizes = card.querySelectorAll('.size');
-
- sizes.forEach(size => {
-  size.addEventListener('click', () => {
-   sizes.forEach(item => item.classList.remove('active'));
-   size.classList.add('active');
-  });
- });
-
- card.querySelector('.add-btn').addEventListener('click', () => {
-
-  const selected = card.querySelector('.size.active');
-
-  if (!selected) {
-   alert('Please select your shoe size first.');
-   return;
-  }
-
-  alert(
-   card.querySelector('h3').textContent +
-   ' — EU Size ' + selected.textContent +
-   ' selected!'
-  );
-
- });
-});
-
-// SCROLL ANIMATION
-
-const observer = new IntersectionObserver(entries => {
-
- entries.forEach(entry => {
-
-  if (entry.isIntersecting) {
-   entry.target.classList.add('show');
-   observer.unobserve(entry.target);
-  }
-
- });
-
-}, { threshold:0.12 });
-
-document.querySelectorAll('.reveal').forEach(element => {
- observer.observe(element);
-});
-</script>
-
+<script type="module" src="./script.js"></script>
 </body>
 </html>
-```
