@@ -5,10 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8f3ef">
-<title>ZEL | Your Account</title>
+
+<title>ZEL | Join Our World</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -23,9 +25,13 @@
 }
 
 * {
-  box-sizing:border-box;
   margin:0;
   padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
 }
 
 body {
@@ -33,106 +39,208 @@ body {
   background:var(--cream);
   color:var(--dark);
   font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+/* INTRO */
+
+#zel-intro {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:var(--cream);
   display:flex;
-  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transition:opacity 1s ease,visibility 1s ease;
+}
+
+#zel-intro.hide {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.intro-content {
+  animation:introEnter 1s ease both;
+}
+
+.intro-label {
+  font-size:9px;
+  letter-spacing:5px;
+  color:var(--rose);
+}
+
+.intro-logo {
+  font:500 clamp(85px,15vw,145px)/1 'Cormorant Garamond',serif;
+  letter-spacing:18px;
+  margin:25px 0;
+}
+
+.intro-logo span {
+  display:inline-block;
+  animation:letterEnter .8s both;
+}
+
+.intro-logo span:nth-child(1) {
+  animation-delay:.2s;
+}
+
+.intro-logo span:nth-child(2) {
+  animation-delay:.4s;
+}
+
+.intro-logo span:nth-child(3) {
+  animation-delay:.6s;
+}
+
+.intro-logo i {
+  color:var(--rose);
+  font-style:normal;
+}
+
+.intro-line {
+  height:1px;
+  width:0;
+  background:var(--rose);
+  margin:20px auto;
+  animation:lineExpand 1.2s 1s forwards;
+}
+
+.intro-tag {
+  font-size:9px;
+  letter-spacing:5px;
+  color:var(--muted);
+  animation:fadeUp 1s 1.2s both;
+}
+
+.intro-bottom {
+  position:absolute;
+  bottom:35px;
+  font-size:8px;
+  letter-spacing:3px;
+  color:var(--muted);
+}
+
+.intro-skip {
+  position:absolute;
+  right:25px;
+  bottom:25px;
+  border:1px solid var(--border);
+  padding:12px 17px;
+  background:transparent;
+  color:var(--dark);
+  font-size:9px;
+  letter-spacing:2px;
+  cursor:pointer;
 }
 
 /* NAVIGATION */
+
 nav {
-  height:85px;
+  height:82px;
   padding:0 8%;
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   border-bottom:1px solid var(--border);
   animation:fadeDown .8s ease both;
 }
 
 .logo {
-  font:700 38px 'Cormorant Garamond',serif;
-  letter-spacing:7px;
-  text-decoration:none;
   color:var(--dark);
+  font:700 38px 'Cormorant Garamond',serif;
+  letter-spacing:8px;
+  text-decoration:none;
 }
 
-.back-link {
+.home-link {
   color:var(--muted);
   text-decoration:none;
   font-size:10px;
   letter-spacing:2px;
-  text-transform:uppercase;
   transition:.3s;
 }
 
-.back-link:hover {
+.home-link:hover {
   color:var(--rose);
 }
 
-/* MAIN */
+/* MAIN LAYOUT */
+
 main {
-  flex:1;
+  min-height:calc(100vh - 140px);
+  padding:65px 20px;
   display:flex;
-  align-items:center;
   justify-content:center;
-  padding:55px 20px;
+  align-items:center;
 }
 
 .account-layout {
   width:100%;
-  max-width:1000px;
+  max-width:1050px;
+  min-height:620px;
   display:grid;
   grid-template-columns:1fr 1fr;
   background:var(--white);
-  box-shadow:0 20px 70px rgba(70,45,48,.07);
-  overflow:hidden;
-  animation:fadeUp 1s ease both;
+  box-shadow:0 25px 80px rgba(53,42,44,.07);
+  animation:fadeUp 1s .2s both;
 }
 
-/* LEFT PANEL */
+/* LEFT SIDE */
+
 .visual-panel {
-  background:var(--pink);
-  padding:65px 45px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  text-align:center;
   position:relative;
   overflow:hidden;
+  background:var(--pink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:55px 40px;
 }
 
 .visual-panel:before,
 .visual-panel:after {
   content:"";
   position:absolute;
-  width:240px;
-  height:240px;
-  border:1px solid rgba(185,130,145,.3);
+  width:330px;
+  height:330px;
+  border:1px solid rgba(185,130,145,.35);
   border-radius:50%;
+  transition:1s;
 }
 
 .visual-panel:before {
-  top:-110px;
-  left:-110px;
+  top:-180px;
+  left:-180px;
 }
 
 .visual-panel:after {
-  bottom:-120px;
-  right:-100px;
+  bottom:-190px;
+  right:-180px;
+}
+
+.visual-panel:hover:before,
+.visual-panel:hover:after {
+  transform:scale(1.15);
 }
 
 .visual-content {
   position:relative;
-  z-index:1;
+  z-index:2;
+  animation:fadeUp 1.2s .4s both;
 }
 
 .visual-label {
   font-size:9px;
-  letter-spacing:4px;
+  letter-spacing:5px;
   color:#956b78;
 }
 
 .visual-title {
-  font:500 clamp(45px,6vw,76px)/.95 'Cormorant Garamond',serif;
+  font:500 clamp(55px,7vw,85px)/.9 'Cormorant Garamond',serif;
   margin:30px 0;
 }
 
@@ -141,68 +249,79 @@ main {
 }
 
 .visual-description {
-  color:#796b6e;
-  font-size:12px;
-  line-height:2;
-  max-width:290px;
+  max-width:300px;
   margin:auto;
+  font-size:12px;
+  line-height:2.1;
+  color:#796b6e;
+}
+
+.visual-divider {
+  width:45px;
+  height:1px;
+  background:var(--rose);
+  margin:30px auto;
 }
 
 .visual-bottom {
-  margin-top:65px;
   font-size:9px;
   letter-spacing:3px;
   color:#956b78;
 }
 
-/* FORM PANEL */
+/* RIGHT SIDE */
+
 .form-panel {
-  padding:55px 55px;
+  padding:60px clamp(25px,5vw,65px);
   display:flex;
-  flex-direction:column;
   justify-content:center;
+  flex-direction:column;
 }
 
-.form-heading {
-  margin-bottom:30px;
+#form-content {
+  width:100%;
 }
 
-.form-heading .eyebrow {
+.eyebrow {
   font-size:9px;
-  letter-spacing:3px;
+  letter-spacing:4px;
   color:var(--rose);
 }
 
 .form-heading h1 {
-  font:500 49px 'Cormorant Garamond',serif;
-  margin:12px 0 5px;
+  font:500 clamp(40px,5vw,55px)/1.1 'Cormorant Garamond',serif;
+  margin:17px 0 8px;
 }
 
 .form-heading p {
   font-size:11px;
+  line-height:1.9;
   color:var(--muted);
-  line-height:1.8;
+  margin-bottom:32px;
 }
 
 /* INPUTS */
+
 .input-group {
-  margin-bottom:17px;
+  margin-bottom:20px;
 }
 
 .input-group label {
   display:block;
   font-size:9px;
   letter-spacing:2px;
-  margin-bottom:9px;
   text-transform:uppercase;
+  margin-bottom:10px;
 }
 
 .input-group input {
+  display:block;
   width:100%;
-  padding:15px;
+  height:49px;
+  padding:0 15px;
+  background:#fff;
   border:1px solid var(--border);
   outline:none;
-  background:#fff;
   color:var(--dark);
   font:12px 'DM Sans',sans-serif;
   transition:.3s;
@@ -210,22 +329,38 @@ main {
 
 .input-group input:focus {
   border-color:var(--rose);
-  box-shadow:0 0 0 3px rgba(185,130,145,.10);
+  box-shadow:0 0 0 3px rgba(185,130,145,.1);
 }
 
 .input-group input::placeholder {
   color:#b8aaaa;
 }
 
-/* BUTTONS */
+/* FORGOT PASSWORD */
+
+.forgot {
+  display:block;
+  text-align:right;
+  margin-top:-5px;
+  margin-bottom:18px;
+  color:var(--rose);
+  font-size:10px;
+  text-decoration:none;
+}
+
+.forgot:hover {
+  text-decoration:underline;
+}
+
+/* PRIMARY BUTTON */
+
 .submit-btn {
   width:100%;
-  border:0;
+  height:53px;
   background:var(--dark);
   color:white;
-  padding:17px;
-  margin-top:5px;
-  font-size:10px;
+  border:0;
+  font:500 10px 'DM Sans',sans-serif;
   letter-spacing:3px;
   cursor:pointer;
   transition:.35s;
@@ -236,17 +371,20 @@ main {
   transform:translateY(-3px);
 }
 
-.submit-btn:disabled {
+.submit-btn:disabled,
+.google-btn:disabled {
   opacity:.6;
   cursor:wait;
   transform:none;
 }
 
+/* DIVIDER */
+
 .divider {
   display:flex;
   align-items:center;
   gap:15px;
-  margin:23px 0;
+  margin:25px 0;
   color:#a99b9b;
   font-size:9px;
   letter-spacing:2px;
@@ -260,15 +398,17 @@ main {
   flex:1;
 }
 
+/* GOOGLE BUTTON */
+
 .google-btn {
   width:100%;
-  padding:14px;
+  height:51px;
   display:flex;
   align-items:center;
   justify-content:center;
   gap:12px;
-  border:1px solid var(--border);
   background:white;
+  border:1px solid var(--border);
   color:var(--dark);
   font:500 11px 'DM Sans',sans-serif;
   cursor:pointer;
@@ -281,105 +421,195 @@ main {
 }
 
 .google-btn svg {
-  width:17px;
-  height:17px;
+  width:18px;
+  height:18px;
 }
 
+/* SWITCH */
+
 .switch-text {
-  margin-top:25px;
+  margin-top:27px;
   text-align:center;
-  font-size:11px;
   color:var(--muted);
+  font-size:11px;
 }
 
 .switch-text button {
   border:0;
   background:none;
+  margin-left:5px;
   color:var(--rose);
-  font-weight:600;
-  cursor:pointer;
-  margin-left:4px;
   font:600 11px 'DM Sans',sans-serif;
+  cursor:pointer;
 }
 
-.forgot {
-  display:block;
-  text-align:right;
-  color:var(--rose);
-  font-size:10px;
-  text-decoration:none;
-  margin-top:-5px;
-  margin-bottom:18px;
+.switch-text button:hover {
+  text-decoration:underline;
 }
+
+/* STATUS MESSAGE */
 
 #message {
-  font-size:11px;
-  line-height:1.7;
-  margin:12px 0;
-  text-align:center;
   min-height:18px;
+  margin:13px 0 0;
+  text-align:center;
+  font-size:10px;
+  line-height:1.7;
   color:var(--rose);
 }
 
+/* FOOTER */
+
 footer {
-  text-align:center;
-  padding:25px;
+  min-height:58px;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
   font-size:9px;
   letter-spacing:2px;
-  color:var(--muted);
-  border-top:1px solid var(--border);
+  text-align:center;
 }
 
 /* ANIMATIONS */
+
 @keyframes fadeUp {
-  from {opacity:0;transform:translateY(35px)}
-  to {opacity:1;transform:translateY(0)}
+  from {
+    opacity:0;
+    transform:translateY(35px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 @keyframes fadeDown {
-  from {opacity:0;transform:translateY(-20px)}
-  to {opacity:1;transform:translateY(0)}
+  from {
+    opacity:0;
+    transform:translateY(-20px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes introEnter {
+  from {
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes letterEnter {
+  from {
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes lineExpand {
+  to {
+    width:150px;
+  }
 }
 
 @keyframes formSwitch {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
+  from {
+    opacity:0;
+    transform:translateY(15px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .animate-form {
   animation:formSwitch .45s ease both;
 }
 
+/* RESPONSIVE */
+
 @media(max-width:760px) {
-  nav {padding:0 6%;height:70px}
+  nav {
+    height:70px;
+    padding:0 6%;
+  }
+
   .account-layout {
-    max-width:470px;
+    max-width:480px;
     grid-template-columns:1fr;
   }
+
   .visual-panel {
-    padding:35px 25px;
+    min-height:280px;
+    padding:40px 25px;
   }
+
   .visual-title {
-    font-size:54px;
-    margin:18px 0;
+    font-size:62px;
+    margin:20px 0;
   }
-  .visual-bottom {
-    margin-top:25px;
+
+  .visual-divider {
+    margin:18px auto;
   }
+
   .form-panel {
-    padding:40px 30px;
+    padding:45px 30px;
+  }
+
+  main {
+    padding:35px 15px;
   }
 }
 
-@media(max-width:400px) {
-  .form-panel {padding:35px 22px}
-  .form-heading h1 {font-size:42px}
+@media(max-width:420px) {
+  .logo {
+    font-size:30px;
+  }
+
+  .form-panel {
+    padding:38px 23px;
+  }
+
+  .visual-panel {
+    min-height:250px;
+  }
+
+  .visual-title {
+    font-size:54px;
+  }
+
+  .intro-logo {
+    letter-spacing:12px;
+  }
+
+  .intro-label,
+  .intro-tag {
+    letter-spacing:3px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
+  *,
+  *:before,
+  *:after {
     animation:none!important;
     transition:none!important;
+    scroll-behavior:auto!important;
   }
 }
 </style>
@@ -387,102 +617,271 @@ footer {
 
 <body>
 
+<!-- INTRO -->
+
+<div id="zel-intro">
+
+  <div class="intro-content">
+
+    <div class="intro-label">
+      A NEW EXPRESSION OF ELEGANCE
+    </div>
+
+    <div class="intro-logo">
+      <span>Z</span><span>E</span><span>L</span><i>.</i>
+    </div>
+
+    <div class="intro-line"></div>
+
+    <div class="intro-tag">
+      GRACE IN EVERY STEP.
+    </div>
+
+  </div>
+
+  <button class="intro-skip" id="intro-skip">
+    SKIP INTRO ↗
+  </button>
+
+  <div class="intro-bottom">
+    ZEL BALLET FLATS · EST. 2026
+  </div>
+
+</div>
+
+<!-- NAVIGATION -->
+
 <nav>
-  <a class="logo" href="https://sites.google.com/view/razel-jane-p-abuyog/home">ZEL.</a>
-  <a class="back-link" href="https://sites.google.com/view/razel-jane-p-abuyog/home">← Back to Home</a>
+
+  <a href="https://sites.google.com/view/razel-jane-abuyog/home"
+     class="logo">
+    ZEL.
+  </a>
+
+  <a href="https://sites.google.com/view/razel-jane-abuyog/home"
+     class="home-link">
+    ← BACK TO HOME
+  </a>
+
 </nav>
 
+<!-- MAIN -->
+
 <main>
+
   <div class="account-layout">
 
+    <!-- BRAND INTRODUCTION -->
+
     <section class="visual-panel">
+
       <div class="visual-content">
-        <div class="visual-label">WELCOME TO ZEL</div>
-        <div class="visual-title">
+
+        <div class="visual-label">
+          WELCOME TO ZEL
+        </div>
+
+        <h2 class="visual-title">
           Grace in<br>
           Every <em>Step.</em>
-        </div>
+        </h2>
+
         <p class="visual-description">
-          Discover timeless elegance and effortless beauty.
-          Your journey with ZEL begins here.
+          Discover the beauty of simplicity.
+          Experience timeless ballet-inspired elegance
+          and make every step meaningful.
         </p>
-        <div class="visual-bottom">THE ART OF EVERYDAY ELEGANCE</div>
+
+        <div class="visual-divider"></div>
+
+        <div class="visual-bottom">
+          THE ART OF EVERYDAY ELEGANCE
+        </div>
+
       </div>
+
     </section>
 
+    <!-- ACCOUNT FORM -->
+
     <section class="form-panel">
+
       <div id="form-content">
 
         <div class="form-heading">
-          <div class="eyebrow">YOUR ZEL EXPERIENCE</div>
-          <h1 id="form-title">Create Account.</h1>
+
+          <div class="eyebrow">
+            YOUR ZEL EXPERIENCE
+          </div>
+
+          <h1 id="form-title">
+            Create Account.
+          </h1>
+
           <p id="form-subtitle">
             Join ZEL and discover a world of timeless elegance.
           </p>
+
         </div>
+
+        <!-- AUTH FORM -->
 
         <form id="auth-form">
 
           <div class="input-group" id="name-group">
-            <label for="name">Full Name</label>
-            <input type="text" id="name"
+
+            <label for="name">
+              Full Name
+            </label>
+
+            <input
+              type="text"
+              id="name"
               placeholder="Enter your full name"
-              autocomplete="name">
+              autocomplete="name"
+            >
+
           </div>
 
           <div class="input-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email"
-              placeholder="Enter your email"
-              autocomplete="email" required>
+
+            <label for="email">
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              required
+            >
+
           </div>
 
           <div class="input-group">
-            <label for="password">Password</label>
-            <input type="password" id="password"
+
+            <label for="password">
+              Password
+            </label>
+
+            <input
+              type="password"
+              id="password"
               placeholder="At least 6 characters"
-              autocomplete="new-password" required minlength="6">
+              autocomplete="new-password"
+              minlength="6"
+              required
+            >
+
           </div>
 
           <a href="#" class="forgot" id="forgot-password">
             Forgot Password?
           </a>
 
-          <button class="submit-btn" id="submit-btn" type="submit">
+          <button
+            type="submit"
+            class="submit-btn"
+            id="submit-btn"
+          >
             CREATE ACCOUNT
           </button>
 
         </form>
 
+        <!-- MESSAGE -->
+
         <div id="message" role="status" aria-live="polite"></div>
 
-        <div class="divider">OR CONTINUE WITH</div>
+        <!-- DIVIDER -->
 
-        <button class="google-btn" id="google-btn" type="button">
+        <div class="divider">
+          OR CONTINUE WITH
+        </div>
+
+        <!-- GOOGLE SIGN IN -->
+
+        <button
+          type="button"
+          class="google-btn"
+          id="google-btn"
+        >
+
           <svg viewBox="0 0 48 48" aria-hidden="true">
             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
             <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.24 5.48-4.7 7.18l7.2 5.59c4.2-3.87 6.64-9.58 6.64-17.24z"/>
             <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.57 2.56 10.78l7.97-6.19z"/>
             <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.79l-7.2-5.59c-2 1.35-4.57 2.15-8.71 2.15-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
           </svg>
+
           Continue with Google
+
         </button>
 
+        <!-- SWITCH MODE -->
+
         <div class="switch-text">
-          <span id="switch-label">Already have an account?</span>
-          <button type="button" id="switch-mode">Log In</button>
+
+          <span id="switch-label">
+            Already have an account?
+          </span>
+
+          <button
+            type="button"
+            id="switch-mode"
+          >
+            Log In
+          </button>
+
         </div>
 
       </div>
+
     </section>
 
   </div>
+
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   © 2026 ZEL BALLET FLATS · GRACE IN EVERY STEP.
 </footer>
 
+<!-- INTRO ANIMATION SCRIPT -->
+
+<script>
+(function() {
+
+  const intro = document.getElementById("zel-intro");
+  const skip = document.getElementById("intro-skip");
+
+  function finishIntro() {
+
+    if (!intro || intro.classList.contains("hide")) return;
+
+    intro.classList.add("hide");
+
+    setTimeout(() => {
+      intro.remove();
+    }, 1100);
+
+  }
+
+  if (skip) {
+    skip.addEventListener("click", finishIntro);
+  }
+
+  setTimeout(finishIntro, 4000);
+
+})();
+</script>
+
+<!-- FIREBASE AUTHENTICATION -->
+
 <script type="module" src="./script.js"></script>
+
 </body>
 </html>
