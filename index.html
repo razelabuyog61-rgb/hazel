@@ -1,0 +1,767 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f3ef">
+
+<title>ZEL | Ballet Flats</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --cream:#f8f3ef;
+ --white:#fffdfb;
+ --pink:#e8cbd1;
+ --rose:#b98291;
+ --dark:#352a2c;
+ --muted:#8b7c7c;
+ --line:#eadfda;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+ background:var(--cream);
+ color:var(--dark);
+ font-family:'DM Sans',sans-serif;
+}
+
+a { text-decoration:none;color:inherit; }
+button { font:inherit; }
+
+/* NAVIGATION */
+
+nav {
+ height:80px;
+ padding:0 8%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(248,243,239,.95);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--line);
+}
+
+.logo {
+ font-family:'Cormorant Garamond',serif;
+ font-size:35px;
+ letter-spacing:5px;
+ font-weight:600;
+}
+
+.nav-links {
+ display:flex;
+ align-items:center;
+ gap:32px;
+ font-size:10px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+
+.nav-links a:hover { color:var(--rose); }
+
+.account-btn {
+ background:var(--dark);
+ color:white;
+ padding:13px 22px;
+}
+
+.menu-btn {
+ display:none;
+ border:0;
+ background:none;
+ font-size:25px;
+ cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+ min-height:680px;
+ padding:70px 8%;
+ display:grid;
+ grid-template-columns:1fr 1.05fr;
+ align-items:center;
+ gap:55px;
+}
+
+.eyebrow {
+ color:var(--rose);
+ font-size:10px;
+ letter-spacing:4px;
+ text-transform:uppercase;
+}
+
+.hero h1 {
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(65px,7vw,100px);
+ line-height:.9;
+ font-weight:500;
+ margin:25px 0;
+}
+
+.hero h1 em { color:var(--rose); }
+
+.hero p {
+ max-width:390px;
+ font-size:13px;
+ line-height:2;
+ color:var(--muted);
+ margin-bottom:30px;
+}
+
+.button {
+ display:inline-block;
+ padding:16px 25px;
+ background:var(--dark);
+ color:white;
+ font-size:10px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ border:1px solid var(--dark);
+ transition:.3s;
+}
+
+.button:hover {
+ background:var(--rose);
+ border-color:var(--rose);
+ transform:translateY(-4px);
+}
+
+.hero-image {
+ height:520px;
+ overflow:hidden;
+ position:relative;
+ animation:fade 1s ease;
+}
+
+.hero-image img {
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.hero-note {
+ position:absolute;
+ bottom:20px;
+ left:20px;
+ padding:18px 24px;
+ background:#fffdfbee;
+}
+
+.hero-note small {
+ color:var(--rose);
+ letter-spacing:2px;
+ font-size:9px;
+}
+
+.hero-note h3 {
+ font-family:'Cormorant Garamond',serif;
+ font-size:25px;
+}
+
+/* COLLECTION */
+
+.collection {
+ background:var(--white);
+ padding:100px 8%;
+}
+
+.section-heading {
+ text-align:center;
+ margin-bottom:55px;
+}
+
+.section-heading h2 {
+ font-family:'Cormorant Garamond',serif;
+ font-size:55px;
+ font-weight:500;
+ margin:12px 0;
+}
+
+.section-heading p {
+ color:var(--muted);
+ font-size:12px;
+}
+
+.product-grid {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:22px;
+}
+
+.product-card {
+ background:var(--cream);
+ padding-bottom:22px;
+ transition:.4s;
+}
+
+.product-card:hover {
+ transform:translateY(-8px);
+ box-shadow:0 15px 35px #352a2c12;
+}
+
+.product-image {
+ height:280px;
+ overflow:hidden;
+ background:#eadbd9;
+}
+
+.product-image img {
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.6s;
+}
+
+.product-card:hover img {
+ transform:scale(1.06);
+}
+
+.product-info {
+ padding:20px 17px 0;
+}
+
+.product-category {
+ color:var(--rose);
+ font-size:9px;
+ letter-spacing:2px;
+}
+
+.product-info h3 {
+ font-family:'Cormorant Garamond',serif;
+ font-size:25px;
+ font-weight:500;
+ margin:8px 0;
+}
+
+.product-description {
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.8;
+ min-height:40px;
+}
+
+.product-price {
+ font-size:13px;
+ font-weight:600;
+ margin:13px 0;
+}
+
+.product-color {
+ color:var(--muted);
+ font-size:10px;
+ margin-bottom:15px;
+}
+
+.size-label {
+ font-size:9px;
+ letter-spacing:1px;
+ margin-bottom:9px;
+}
+
+.sizes {
+ display:flex;
+ gap:5px;
+ margin-bottom:16px;
+}
+
+.size {
+ width:30px;
+ height:30px;
+ border:1px solid var(--line);
+ background:transparent;
+ cursor:pointer;
+ font-size:10px;
+}
+
+.size.active {
+ background:var(--dark);
+ color:white;
+}
+
+.add-btn {
+ width:100%;
+ padding:13px;
+ border:1px solid var(--dark);
+ background:transparent;
+ cursor:pointer;
+ font-size:9px;
+ letter-spacing:2px;
+ transition:.3s;
+}
+
+.add-btn:hover {
+ background:var(--dark);
+ color:white;
+}
+
+/* STORY */
+
+.story {
+ padding:100px 8%;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:65px;
+ align-items:center;
+}
+
+.story-image {
+ height:430px;
+ overflow:hidden;
+}
+
+.story-image img {
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.story-content h2 {
+ font-family:'Cormorant Garamond',serif;
+ font-size:60px;
+ line-height:1;
+ font-weight:500;
+ margin:20px 0;
+}
+
+.story-content p {
+ color:var(--muted);
+ font-size:12px;
+ line-height:2.1;
+ margin-bottom:18px;
+}
+
+.story-points {
+ display:grid;
+ gap:15px;
+ margin:25px 0;
+}
+
+.story-point {
+ border-bottom:1px solid var(--line);
+ padding-bottom:13px;
+ font-size:11px;
+}
+
+/* SIGN UP */
+
+.join {
+ padding:100px 20px;
+ text-align:center;
+ background:#ead9dd;
+}
+
+.join h2 {
+ font-family:'Cormorant Garamond',serif;
+ font-size:65px;
+ font-weight:500;
+ margin:15px 0;
+}
+
+.join p {
+ color:#796b6e;
+ font-size:12px;
+ margin-bottom:30px;
+}
+
+/* FOOTER */
+
+footer {
+ padding:35px 8%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+ opacity:0;
+ transform:translateY(30px);
+ transition:.8s ease;
+}
+
+.reveal.show {
+ opacity:1;
+ transform:translateY(0);
+}
+
+@keyframes fade {
+ from {opacity:0}
+ to {opacity:1}
+}
+
+@keyframes rise {
+ from {
+  opacity:0;
+  transform:translateY(30px);
+ }
+ to {
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+.hero-content {
+ animation:rise 1s ease both;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+ .product-grid {
+  grid-template-columns:repeat(2,1fr);
+ }
+}
+
+@media(max-width:750px) {
+ nav {padding:0 6%}
+
+ .menu-btn {display:block}
+
+ .nav-links {
+  display:none;
+  position:absolute;
+  top:80px;
+  left:0;
+  width:100%;
+  background:var(--cream);
+  flex-direction:column;
+  padding:28px;
+ }
+
+ .nav-links.active {display:flex}
+
+ .hero {
+  grid-template-columns:1fr;
+  padding:60px 7%;
+ }
+
+ .hero-image {height:420px}
+
+ .story {
+  grid-template-columns:1fr;
+  gap:35px;
+ }
+}
+
+@media(max-width:480px) {
+ .product-grid {grid-template-columns:1fr}
+ .product-image {height:340px}
+ .hero h1 {font-size:68px}
+ .join h2 {font-size:48px}
+ footer {
+  flex-direction:column;
+  text-align:center;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <a href="#home" class="logo">ZEL</a>
+
+ <button class="menu-btn" id="menuBtn">☰</button>
+
+ <div class="nav-links" id="navLinks">
+  <a href="#home">Home</a>
+  <a href="#collection">Collection</a>
+  <a href="#story">Our Story</a>
+  <a href="#contact">Contact</a>
+  <a href="YOUR_SIGNUP_PAGE_URL" class="account-btn">My Account</a>
+ </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+ <div class="hero-content">
+  <div class="eyebrow">The Art of Everyday Elegance</div>
+
+  <h1>
+   Graceful<br>
+   Steps for<br>
+   <em>Every Day.</em>
+  </h1>
+
+  <p>
+   Discover the beauty of ballet flats.
+   Timeless silhouettes, delicate details,
+   and effortless everyday elegance.
+  </p>
+
+  <a href="#collection" class="button">
+   Discover Collection
+  </a>
+ </div>
+
+ <div class="hero-image">
+  <img src="images/zel-hero.jpg" alt="ZEL ballet flats">
+
+  <div class="hero-note">
+   <small>THE ZEL COLLECTION</small>
+   <h3>Elegance, Every Step.</h3>
+  </div>
+ </div>
+
+</section>
+
+<!-- COLLECTION -->
+
+<section class="collection" id="collection">
+
+ <div class="section-heading reveal">
+  <div class="eyebrow">Curated for You</div>
+  <h2>Our Ballet Collection</h2>
+  <p>Find your perfect pair.</p>
+ </div>
+
+ <div class="product-grid">
+
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="images/flat-1.jpg" alt="Ivory Mary Jane ballet flats">
+   </div>
+   <div class="product-info">
+    <div class="product-category">01 / CLASSIC</div>
+    <h3>Élan Mary Jane</h3>
+    <p class="product-description">A graceful ivory pair with a delicate strap.</p>
+    <div class="product-price">₱2,490</div>
+    <div class="product-color">Color: Ivory</div>
+    <div class="size-label">SELECT EU SIZE</div>
+    <div class="sizes">
+     <button class="size">35</button>
+     <button class="size">36</button>
+     <button class="size">37</button>
+     <button class="size">38</button>
+     <button class="size">39</button>
+     <button class="size">40</button>
+    </div>
+    <button class="add-btn">SELECT SIZE</button>
+   </div>
+  </article>
+
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="images/flat-2.jpg" alt="Nude ballet flats">
+   </div>
+   <div class="product-info">
+    <div class="product-category">02 / MINIMAL</div>
+    <h3>Celeste Nude</h3>
+    <p class="product-description">A refined neutral flat with a timeless finish.</p>
+    <div class="product-price">₱2,790</div>
+    <div class="product-color">Color: Nude</div>
+    <div class="size-label">SELECT EU SIZE</div>
+    <div class="sizes">
+     <button class="size">35</button>
+     <button class="size">36</button>
+     <button class="size">37</button>
+     <button class="size">38</button>
+     <button class="size">39</button>
+     <button class="size">40</button>
+    </div>
+    <button class="add-btn">SELECT SIZE</button>
+   </div>
+  </article>
+
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="images/flat-3.jpg" alt="Blush pink ballet flats">
+   </div>
+   <div class="product-info">
+    <div class="product-category">03 / FEMININE</div>
+    <h3>Roselle Bow</h3>
+    <p class="product-description">Soft blush flats with a charming bow detail.</p>
+    <div class="product-price">₱2,990</div>
+    <div class="product-color">Color: Blush</div>
+    <div class="size-label">SELECT EU SIZE</div>
+    <div class="sizes">
+     <button class="size">35</button>
+     <button class="size">36</button>
+     <button class="size">37</button>
+     <button class="size">38</button>
+     <button class="size">39</button>
+     <button class="size">40</button>
+    </div>
+    <button class="add-btn">SELECT SIZE</button>
+   </div>
+  </article>
+
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="images/flat-4.jpg" alt="Pink ballet flats">
+   </div>
+   <div class="product-info">
+    <div class="product-category">04 / SOFT ELEGANCE</div>
+    <h3>Petale Ballet</h3>
+    <p class="product-description">A delicate silhouette for effortless styling.</p>
+    <div class="product-price">₱3,190</div>
+    <div class="product-color">Color: Rose Beige</div>
+    <div class="size-label">SELECT EU SIZE</div>
+    <div class="sizes">
+     <button class="size">35</button>
+     <button class="size">36</button>
+     <button class="size">37</button>
+     <button class="size">38</button>
+     <button class="size">39</button>
+     <button class="size">40</button>
+    </div>
+    <button class="add-btn">SELECT SIZE</button>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<!-- STORY -->
+
+<section class="story" id="story">
+
+ <div class="story-image reveal">
+  <img src="images/zel-story.jpg" alt="ZEL ballet flats">
+ </div>
+
+ <div class="story-content reveal">
+
+  <div class="eyebrow">The ZEL Philosophy</div>
+
+  <h2>Made for Grace.<br>Styled for You.</h2>
+
+  <p>
+   ZEL celebrates the beauty of ballet flats:
+   simple, versatile, and effortlessly feminine.
+  </p>
+
+  <p>
+   From everyday essentials to delicate statement
+   details, discover pairs that bring a thoughtful
+   finish to your look.
+  </p>
+
+  <div class="story-points">
+   <div class="story-point">✦ Timeless ballet-inspired designs</div>
+   <div class="story-point">✦ Delicate and thoughtful details</div>
+   <div class="story-point">✦ Everyday elegance</div>
+  </div>
+
+  <a href="#collection" class="button">
+   Explore Collection
+  </a>
+
+ </div>
+</section>
+
+<!-- SIGN UP -->
+
+<section class="join" id="contact">
+
+ <div class="eyebrow">Welcome to ZEL</div>
+
+ <h2>A Little More Grace<br>in Every Step.</h2>
+
+ <p>Find the pair that feels like you.</p>
+
+ <a href="YOUR_SIGNUP_PAGE_URL" class="button">
+  Create Your Account
+ </a>
+
+</section>
+
+<footer>
+ <a href="#home" class="logo">ZEL</a>
+ <p>© 2026 ZEL BALLET FLATS</p>
+ <p>EVERY STEP, WITH GRACE.</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+ navLinks.classList.toggle('active');
+ menuBtn.textContent =
+ navLinks.classList.contains('active') ? '×' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+ link.addEventListener('click', () => {
+  navLinks.classList.remove('active');
+  menuBtn.textContent = '☰';
+ });
+});
+
+// SIZE SELECTION
+
+document.querySelectorAll('.product-card').forEach(card => {
+
+ const sizes = card.querySelectorAll('.size');
+
+ sizes.forEach(size => {
+  size.addEventListener('click', () => {
+   sizes.forEach(item => item.classList.remove('active'));
+   size.classList.add('active');
+  });
+ });
+
+ card.querySelector('.add-btn').addEventListener('click', () => {
+
+  const selected = card.querySelector('.size.active');
+
+  if (!selected) {
+   alert('Please select your shoe size first.');
+   return;
+  }
+
+  alert(
+   card.querySelector('h3').textContent +
+   ' — EU Size ' + selected.textContent +
+   ' selected!'
+  );
+
+ });
+});
+
+// SCROLL ANIMATION
+
+const observer = new IntersectionObserver(entries => {
+
+ entries.forEach(entry => {
+
+  if (entry.isIntersecting) {
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+
+ });
+
+}, { threshold:0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+ observer.observe(element);
+});
+</script>
+
+</body>
+</html>
+```
